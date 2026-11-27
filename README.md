@@ -2,14 +2,14 @@
 
 **Let your AI use a real iPhone.** The [AutoViral Controller](https://avirality.com/controller/) plugs into an iPhone's charging port. This MCP server lets Claude, ChatGPT, Cursor, VS Code, n8n or any MCP client see that iPhone's screen and tap, swipe, type and open apps on it, then save what worked as a workflow you can run again or schedule.
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=autoviral-controller&config=eyJ1cmwiOiJodHRwczovL2F2aXJhbGl0eS5jb20vYXBpL21jcC9jb250cm9sbGVyIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfQVBJX0tFWSJ9fQ%3D%3D)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=autoviral-controller&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22autoviral_api_key%22%2C%22description%22%3A%22AutoViral%20API%20key%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//avirality.com/api/mcp/controller%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Aautoviral_api_key%7D%22%7D%7D)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=autoviral-controller&config=eyJ1cmwiOiJodHRwczovL2F2aXJhbGl0eS5jb20vYXBpL21jcC9jb250cm9sbGVyIn0%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=autoviral-controller&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//avirality.com/api/mcp/controller%22%7D)
 
 | | |
 |---|---|
 | **Endpoint** | `https://avirality.com/api/mcp/controller` |
 | **Transport** | Streamable HTTP (remote, hosted, nothing to run locally) |
-| **Auth** | `Authorization: Bearer <API_KEY>` (or `X-API-Key: <API_KEY>`) |
+| **Auth** | OAuth 2.1: your AI app asks you to sign in to AutoViral and allow it. API keys also work, for n8n and scripts. |
 | **Registry name** | `com.avirality/controller` |
 | **Website** | https://avirality.com/controller/ |
 
@@ -19,30 +19,34 @@ This repository holds the public connection details, install configs, a Claude C
 
 1. **An AutoViral Controller** for each iPhone: [buy one at avirality.com/controller](https://avirality.com/controller/) ($150, volume pricing from 5+).
 2. **The AVScreenStream app** on the iPhone (free on the App Store). It shares the screen with your dashboard so the AI can read it.
-3. **An AutoViral account and API key:** sign in at [avirality.com/dashboard](https://avirality.com/dashboard/), then **Settings → Developer** to create a key.
+3. **An AutoViral account.** You sign in the first time your AI app connects; no key to copy.
 
 ## Install
 
-Replace `YOUR_API_KEY` with your key in each snippet.
+Add the URL `https://avirality.com/api/mcp/controller` in your AI app. The first time it connects, a browser opens: sign in to AutoViral and press **Allow**. You can disconnect any app later in the dashboard under **Settings → Developer → Connected apps**.
+
+### Claude (claude.ai and Claude Desktop)
+
+Settings → Connectors → **Add custom connector**, URL `https://avirality.com/api/mcp/controller`, then **Connect**.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http controller https://avirality.com/api/mcp/controller \
-  --header "Authorization: Bearer YOUR_API_KEY"
+claude mcp add --transport http autoviral-controller https://avirality.com/api/mcp/controller
 ```
+
+Then run `/mcp`, pick `autoviral-controller` and choose **Authenticate**.
 
 Or install the plugin from this repo (adds the server plus an "iPhone controller" skill):
 
 ```bash
-export AUTOVIRAL_API_KEY=YOUR_API_KEY
 claude plugin marketplace add ZacharyT132/autoviral-controller-mcp
 claude plugin install autoviral-controller@autoviral
 ```
 
-### Claude Desktop
+### ChatGPT
 
-Settings → Connectors → **Add custom connector**, URL `https://avirality.com/api/mcp/controller`. If your plan does not allow custom headers there, use [`configs/claude-desktop.json`](configs/claude-desktop.json), which connects through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote).
+Settings → Apps & Connectors → Advanced → turn on **Developer mode**, then create a connector with the URL above and OAuth authentication.
 
 ### Cursor
 
@@ -50,22 +54,21 @@ Click **Add to Cursor** above, or put [`configs/cursor.json`](configs/cursor.jso
 
 ### VS Code
 
-Click **Install in VS Code** above (it asks for your key), or copy [`configs/vscode.json`](configs/vscode.json) into `.vscode/mcp.json`.
+Click **Install in VS Code** above, or copy [`configs/vscode.json`](configs/vscode.json) into `.vscode/mcp.json`.
 
 ### Gemini CLI
 
 ```bash
-export AUTOVIRAL_API_KEY=YOUR_API_KEY
 gemini extensions install https://github.com/ZacharyT132/autoviral-controller-mcp
 ```
 
 ### Windsurf, Cline and other clients
 
-Any client that speaks streamable HTTP: URL `https://avirality.com/api/mcp/controller`, header `Authorization: Bearer YOUR_API_KEY`. Clients that only run local (stdio) servers can use [`configs/stdio-proxy.json`](configs/stdio-proxy.json).
+Any client that speaks streamable HTTP with OAuth: URL `https://avirality.com/api/mcp/controller` ([`configs/windsurf.json`](configs/windsurf.json)). Clients that only run local (stdio) servers can use [`configs/stdio-proxy.json`](configs/stdio-proxy.json), which signs in through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote).
 
-### n8n
+### n8n, scripts and servers (API key)
 
-Use the **MCP Client Tool** node in an AI Agent: see [`docs/n8n.md`](docs/n8n.md).
+Automations have nobody to press Allow, so they use an API key instead: dashboard → **Settings → Developer → Use an API key instead**. Send it as `Authorization: Bearer YOUR_API_KEY` (or `X-API-Key`). n8n setup: [`docs/n8n.md`](docs/n8n.md). Key-based configs for each client: [`configs/api-key/`](configs/api-key/).
 
 ## Tools
 
@@ -105,10 +108,10 @@ More in [`examples/prompts.md`](examples/prompts.md).
 
 ## Safety
 
-- The AI acts only on iPhones connected to **your** account, with **your** key.
+- The AI acts only on iPhones connected to **your** account, after **you** sign in and allow it.
 - Destructive tools are annotated (`destructiveHint`) so your client can ask before running them.
 - `purchase` never charges without your explicit yes: it returns a quote or a checkout link first.
-- Keep your API key secret. Revoke it any time in Settings → Developer.
+- Disconnect an app, or revoke an API key, any time in Settings → Developer.
 
 ## Links
 

@@ -1,11 +1,10 @@
 {
   "name": "autoviral-controller",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Let your AI use a real iPhone through the AutoViral Controller: see the screen, tap, type, open apps, run workflows.",
   "mcpServers": {
     "autoviral-controller": {
-      "httpUrl": "https://avirality.com/api/mcp/controller",
-      "headers": { "Authorization": "Bearer ${AUTOVIRAL_API_KEY}" }
+      "httpUrl": "https://avirality.com/api/mcp/controller"
     }
   },
   "contextFileName": "GEMINI.md"

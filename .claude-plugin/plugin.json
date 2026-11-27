@@ -1,10 +1,20 @@
 {
   "name": "autoviral-controller",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Let Claude use a real iPhone through the AutoViral Controller: see the screen, tap, type, open apps, and save workflows.",
-  "author": { "name": "AutoViral", "url": "https://avirality.com" },
+  "author": {
+    "name": "AutoViral",
+    "url": "https://avirality.com"
+  },
   "homepage": "https://avirality.com/controller/",
   "repository": "https://github.com/ZacharyT132/autoviral-controller-mcp",
   "license": "MIT",
-  "keywords": ["iphone", "mcp", "automation", "ios", "agent", "controller"]
+  "keywords": [
+    "iphone",
+    "mcp",
+    "automation",
+    "ios",
+    "agent",
+    "controller"
+  ]
 }

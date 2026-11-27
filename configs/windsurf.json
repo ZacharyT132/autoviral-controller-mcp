@@ -1,8 +1,7 @@
 {
   "mcpServers": {
     "autoviral-controller": {
-      "serverUrl": "https://avirality.com/api/mcp/controller",
-      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+      "serverUrl": "https://avirality.com/api/mcp/controller"
     }
   }
 }

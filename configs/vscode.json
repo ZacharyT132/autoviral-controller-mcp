@@ -1,12 +1,8 @@
 {
-  "inputs": [
-    { "type": "promptString", "id": "autoviral_api_key", "description": "AutoViral API key", "password": true }
-  ],
   "servers": {
     "autoviral-controller": {
       "type": "http",
-      "url": "https://avirality.com/api/mcp/controller",
-      "headers": { "Authorization": "Bearer ${input:autoviral_api_key}" }
+      "url": "https://avirality.com/api/mcp/controller"
     }
   }
 }
