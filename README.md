@@ -1,6 +1,6 @@
 # AutoViral Controller MCP
 
-**Let your AI use a real iPhone.** The [AutoViral Controller](https://avirality.com/controller/) plugs into an iPhone's charging port. This MCP server lets Claude, ChatGPT, Cursor, VS Code, n8n or any MCP client see that iPhone's screen and tap, swipe, type and open apps on it, then save what worked as a workflow you can run again or schedule.
+**Let your AI use a real iPhone.** The [AutoViral Controller](https://avirality.com/mcp/2) plugs into an iPhone's charging port. This MCP server lets Claude, ChatGPT, Cursor, VS Code, n8n or any MCP client see that iPhone's screen and tap, swipe, type and open apps on it, then save what worked as a workflow you can run again or schedule.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=autoviral-controller&config=eyJ1cmwiOiJodHRwczovL2F2aXJhbGl0eS5jb20vYXBpL21jcC9jb250cm9sbGVyIn0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=autoviral-controller&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//avirality.com/api/mcp/controller%22%7D)
@@ -11,13 +11,13 @@
 | **Transport** | Streamable HTTP (remote, hosted, nothing to run locally) |
 | **Auth** | OAuth 2.1: your AI app asks you to sign in to AutoViral and allow it. API keys also work, for n8n and scripts. |
 | **Registry name** | `com.avirality/controller` |
-| **Website** | https://avirality.com/controller/ |
+| **Website** | https://avirality.com/mcp/2 |
 
 This repository holds the public connection details, install configs, a Claude Code plugin and examples. The server itself is hosted by AutoViral; there is no code to build or run.
 
 ## What you need
 
-1. **An AutoViral Controller** for each iPhone: [buy one at avirality.com/controller](https://avirality.com/controller/) ($150, volume pricing from 5+).
+1. **An AutoViral Controller** for each iPhone: [buy one at avirality.com/controller](https://avirality.com/mcp/2) ($150, volume pricing from 5+).
 2. **The AVScreenStream app** on the iPhone (free on the App Store). It shares the screen with your dashboard so the AI can read it.
 3. **An AutoViral account.** You sign in the first time your AI app connects; no key to copy.
 
@@ -115,7 +115,7 @@ More in [`examples/prompts.md`](examples/prompts.md).
 
 ## Links
 
-- Product: https://avirality.com/controller/
+- Product: https://avirality.com/mcp/2
 - Docs: https://avirality.com/docs/mcp/
 - Privacy: https://avirality.com/legal/privacy/
 - Terms: https://avirality.com/legal/terms/

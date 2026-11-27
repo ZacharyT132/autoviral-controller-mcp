@@ -3,8 +3,8 @@
   "name": "com.avirality/controller",
   "title": "AutoViral Controller",
   "description": "Let your AI use a real iPhone: see the screen, tap, type, open apps, run saved workflows.",
-  "version": "1.1.0",
-  "websiteUrl": "https://avirality.com/controller/",
+  "version": "1.1.1",
+  "websiteUrl": "https://avirality.com/mcp/1",
   "repository": {
     "url": "https://github.com/ZacharyT132/autoviral-controller-mcp",
     "source": "github"
