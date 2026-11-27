@@ -1,0 +1,92 @@
+{
+  "identifier": "autoviral-controller",
+  "name": "AutoViral Controller",
+  "version": "1.1.1",
+  "description": "Let your AI use a real iPhone through the AutoViral Controller: see the screen, tap, type, open apps, and save workflows to run again or on a schedule. Hosted, OAuth sign-in.",
+  "author": "AutoViral",
+  "authorUrl": "https://avirality.com/mcp/12",
+  "homepage": "https://avirality.com/mcp/12",
+  "cloudEndpoint": "https://avirality.com/api/mcp/controller",
+  "category": "productivity",
+  "icon": "https://raw.githubusercontent.com/ZacharyT132/autoviral-controller-mcp/main/assets/logo-400.png",
+  "tags": [
+    "iphone",
+    "ios",
+    "automation",
+    "mobile",
+    "workflows",
+    "phone-control"
+  ],
+  "tools": [
+    {
+      "name": "phones",
+      "description": "Phones. action: list = every controller iPhone, whether it is ready, and its id; info = model, iOS, screen size; select = make one phone the default for the calls that follow (force=true takes it even while an AutoViral run uses it) [needs phone]; wake = light a sleeping screen."
+    },
+    {
+      "name": "screen"
+    },
+    {
+      "name": "tap"
+    },
+    {
+      "name": "swipe"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "open_app"
+    },
+    {
+      "name": "wait"
+    },
+    {
+      "name": "controller",
+      "description": "Controller. action: status = the controller's USB link to the phone, uptime, memory; calibration = the stored cursor calibration (pass scale_x/scale_y\u2026 to set them by hand; owner only); calibrate = fix where taps land, automatically: taps empty home-screen wallpaper, sees where the pointer landed, sets the scale and checks it; 15-30 s; the old calibration comes back if the check misses; apply=false only measures; owner only."
+    },
+    {
+      "name": "camera_roll_read",
+      "description": "Camera roll (Controller Plus) \u2014 read only. Photos and videos on the phone \u2014 Controller Plus, added per phone; without it the answer carries a link that adds it: give that link to the user. action: list = newest first; download = one asset (preview=true: a small JPEG) [needs asset]."
+    },
+    {
+      "name": "camera_roll_write",
+      "description": "Camera roll (Controller Plus) \u2014 changes. Photos and videos on the phone \u2014 Controller Plus, added per phone; without it the answer carries a link that adds it: give that link to the user. action: upload = put a file in the camera roll [needs url or contentBase64]; from_computer = a file on the user's computer: returns a command to run there, which prints an avmedia: reference for upload [needs path]; delete = these asset ids [needs assets]; clear = everything uploaded; everything=true deletes EVERY photo and video on the phone."
+    },
+    {
+      "name": "purchase",
+      "description": "Buy Controller Plus or more controllers / redeem a code. Never buy anything the user did not agree to. To run more iPhones the user needs one controller per iPhone: action=\"controllers\" gives the price and a checkout link. action: buy = Controller Plus for one phone: without confirm it returns a quote \u2014 ask the user, and only on their yes call again with its confirm code (and pay) [needs phone]; controllers = more AutoViral Controllers (the hardware, one per iPhone, one-time payment): without quantity the price by quantity and stock; with quantity plus the kit split (lightning = iPhone 14 and older, usbc = iPhone 15 and newer, adding up to quantity) a checkout link for the user to open, enter shipping and pay; redeem = a promo or gift code [needs code]."
+    },
+    {
+      "name": "task",
+      "description": "Begin / end a task. action: begin = before each distinct goal, in one sentence [needs goal]; end = when it is done or you gave up; a successful task can be saved as a workflow [needs success]."
+    },
+    {
+      "name": "workflows_read",
+      "description": "Workflows \u2014 read only. A saved task you can repeat without driving it again. action: list = every workflow; get = its inputs and rules [needs workflow]; runs = its recent runs [needs workflow]; run_status = one run [needs runId]."
+    },
+    {
+      "name": "workflows_write",
+      "description": "Workflows \u2014 changes. A saved task you can repeat without driving it again. action: save = the last successful task becomes a workflow (uploads and typed text become inputs: media_1, text_1 \u2026) [needs name]; run = on a phone, with inputs [needs workflow]; improve = run it with you as the fallback: what you do on a screen it does not know becomes rules [needs workflow]; stop = cancel a run [needs runId]; update = name, goal, description, aiFallback, learning, inputDefaults / inputLabels / inputsEveryRun [needs workflow]; duplicate = a copy (name) [needs workflow]; delete = remove it [needs workflow]; add_rule = when words are on screen, do tool (tap / long_press / text_input / wait / press_key) on text or at x,y (fractions 0-1) [needs workflow, tool]; update_rule = change a rule by its key (get shows them) [needs workflow, rule]; delete_rule = remove a rule [needs workflow, rule]; shared_rules = include (true) or take out (false) a shared rule set [needs workflow, set, include]."
+    },
+    {
+      "name": "schedules_read",
+      "description": "Schedules \u2014 read only. Run a workflow later or on repeat. action: list = every schedule (workflow narrows it); runs = its recent runs [needs schedule]."
+    },
+    {
+      "name": "schedules_write",
+      "description": "Schedules \u2014 changes. Run a workflow later or on repeat. action: create = once (runAt) / daily / weekly (atTime, weekdays 0=Sun) / interval (everyMinutes), with inputs [needs workflow, kind]; create_many = up to 200 runs, each item its own inputs (e.g. 100 posts), from startAt every everyMinutes [needs workflow, items]; update = change it; enabled=false pauses [needs schedule]; duplicate = a copy [needs schedule]; delete = remove it [needs schedule]."
+    },
+    {
+      "name": "media_library_read",
+      "description": "Media library \u2014 read only. Files kept on AutoViral (not on a phone) to pass as workflow and schedule inputs. action: list = every file."
+    },
+    {
+      "name": "media_library_write",
+      "description": "Media library \u2014 changes. Files kept on AutoViral (not on a phone) to pass as workflow and schedule inputs. action: upload = from a url or contentBase64 \u2192 an avmedia: reference [needs url or contentBase64]; delete = one file [needs media]."
+    },
+    {
+      "name": "assist",
+      "description": "Help stuck runs. Stand by for your workflows. action: watch = wait for a running or scheduled run stuck on a screen its rules do not know; step = act on that run's phone (tool: tap / long_press / swipe / scroll / text_input / press_key / open_app / wait, args: that action's arguments) \u2014 it becomes rules \u2014 or tool=\"finish\" with success and reason [needs runId]."
+    }
+  ]
+}
