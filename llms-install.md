@@ -22,4 +22,4 @@ Cline `cline_mcp_settings.json` entry:
 }
 ```
 
-The user needs an AutoViral Controller plugged into their iPhone and the AVScreenStream app running on it (https://avirality.com/controller/). Start with the `phones` tool, then `screen`.
+The user needs an AutoViral Controller plugged into their iPhone and the AVScreenStream app running on it (https://avirality.com/mcp/4). Start with the `phones` tool, then `screen`.
