@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "autoviral-controller": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://avirality.com/api/mcp/controller",
+        "--header", "Authorization:Bearer ${AUTOVIRAL_API_KEY}"
+      ],
+      "env": { "AUTOVIRAL_API_KEY": "YOUR_API_KEY" }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.avirality/controller",
+  "title": "AutoViral Controller",
+  "description": "Let your AI use a real iPhone: see the screen, tap, type, open apps, run saved workflows.",
+  "version": "1.0.0",
+  "websiteUrl": "https://avirality.com/controller/",
+  "repository": {
+    "url": "https://github.com/ZacharyT132/autoviral-controller-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://avirality.com/assets/images/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://avirality.com/api/mcp/controller",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your AutoViral API key (avirality.com dashboard → Settings → Developer)",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": { "description": "AutoViral API key", "isRequired": true, "isSecret": true }
+          }
+        }
+      ]
+    }
+  ]
+}
